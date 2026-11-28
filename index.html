@@ -5,10 +5,28 @@
 <head>
     <title> WorldWide Warble</title>
     <meta charset="UTF-8">
-    <meta name= "viewport" content="width=device-width, initial-scale=1.0">
+    <meta name= "viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="style.css">
+    <!-- leaflet for map -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.css"
+    />
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/leaflet-geosearch@5/dist/geosearch.css"
+    />
+    <script type="importmap">
+		{"imports": {
+            "leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js",
+            "leaflet-geosearch": "https://cdn.jsdelivr.net/npm/leaflet-geosearch@5/dist/geosearch.module.js"
+            }
+        }
+	</script>
+    <!-- map search -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-geosearch@5/dist/geosearch.css" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-geosearch@5/dist/bundle.min.js"></script>
 </head>
 <body>
     <div class="main">
@@ -32,10 +50,79 @@
             </div>
 
         </div>
-            <div id="map"></div>
+            <div id="map" style="height: 600"></div>
+            <script type="module">
+		        import {Map, TileLayer, Control, DomUtil, DomEvent } from 'leaflet';
+                import { GeoSearchControl, OpenStreetMapProvider } from 'leaflet-geosearch';
+                const provider = new OpenStreetMapProvider();
+                const searchConstrol = new GeoSearchControl({
+                    provider: provider,
+                });
 
-            <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-            <script src="mapscript.js"></script>
+                const map = new Map('map').setView([33.2148, -97.1331], 13);
+                new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                }).addTo(map);
+                map.addControl(searchConstrol);
+
+                var markerOpt = {
+                    draggable: false
+                }
+
+                function createMarkOnClick(e) {
+                    const marker = new Marker([e.latlng.lat, e.latlng.lng], markerOpt).addTo(map);
+                }
+
+                class EasyButton extends Control {
+                    constructor(options) {
+                        super({ position: 'topleft', ...options });
+                    }
+
+                    onAdd(map) {
+                        const container = DomUtil.create('div', 'leaflet-bar leaflet-control');
+                        const button = DomUtil.create('a', 'leaflet-control-button', container);
+                        button.href = '#';
+                        button.role = 'button';
+                        button.title = this.options.title || '';
+                        button.innerHTML = this.options.icon || '★';
+
+                        DomEvent.disableClickPropagation(button);
+                        DomEvent.on(button, 'click', (e) => {
+                        DomEvent.preventDefault(e);
+                        if (this.options.onClick) {
+                            this.options.onClick(this, map);
+                        }
+                        });
+
+                        return container;
+                    }
+                }
+
+                
+/*
+                var toggle = new EasyButton({
+                    states: [{
+                        icon: '<i class="fa-map-marker"></i>',
+                        title: 'Enable markers on click',
+                        onClick: function(control) {
+                        control.state('disable-markers');
+                        map.on('click', createMarkOnClick);
+                        }
+                    }, {
+                        icon: '<i class="fa-map-marker"></i>',
+                        title: 'Disable markers on click',
+                        onClick: function(control) {
+                        control.state('enable-markers');
+                        map.off('click', createMarkOnClick);
+                        }
+                    }]
+                });
+                toggle.addTo(map);
+*/
+	        </script>
+            
     </div>
 </body>
+
 </html>

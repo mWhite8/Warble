@@ -66,13 +66,17 @@
     ul li a:hover{
         color: #84c3f6;
     }
-
+    /* map related */
     #map {
         height: 600px; /* Critical: Set height */
         width: 80%; /* Optional: Adjust width */
         margin: 20px auto; /* Center the map */
         border: 2px solid #ddd;
         border-radius: 8px;
+    }
+
+    .disable-markers-active {
+        background-color: #FFFF99 !important;
     }
  
     h1 {
