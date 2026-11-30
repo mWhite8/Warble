@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warble - New Post</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+    }
+
+    header {
+      background: #90abb3;
+      padding: 14px 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    header a {
+      color: black;
+      text-decoration: none;
+    }
+
+    .layout {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    #map {
+      flex: 2;
+      height: 600px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+    }
+
+    form {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      height: fit-content;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    input[type=text],
+    input[type=number],
+    input[type=file] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+    }
+
+    .coords {
+      display: flex;
+      gap: 10px;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 10px;
+      background: #2196F3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: #9cc9ef;
+      cursor: default;
+    }
+
+    #user-status {
+      font-size: 13px;
+      color: #555;
+    }
+
+    #message {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .error { color: #d32f2f; }
+    .success { color: #2e7d32; }
+
+    @media (max-width: 800px) {
+      .layout { flex-direction: column; }
+      #map { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+  <header><a href="index.html">Warble</a></header>
+
+  <div class="layout">
+    <div id="map"></div>
+
+    <form id="post-form">
+      <h2>New Warbling</h2>
+      <p id="user-status"></p>
+      <p>Click the map to pick a spot, or type the coordinates.</p>
+
+      <div class="coords">
+        <label>Latitude
+          <input type="number" id="lat" step="any" min="-90" max="90" required>
+        </label>
+        <label>Longitude
+          <input type="number" id="lng" step="any" min="-180" max="180" required>
+        </label>
+      </div>
+
+      <label>Title
+        <input type="text" id="title" maxlength="100">
+      </label>
+
+      <label>Image or sound (optional)
+        <input type="file" id="file" accept="image/png, image/jpeg, image/gif, image/webp, audio/mpeg, audio/wav, audio/ogg, audio/mp4">
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" id="private"> Private
+      </label>
+
+      <button type="submit" id="submit">Post</button>
+      <p id="message"></p>
+    </form>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="create-post.js"></script>
+</body>
+</html>
