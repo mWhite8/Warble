@@ -45,6 +45,12 @@ function insertElement(type) {
     numElements++;
 }
 
+function printPage() {
+
+    let page = console.log(document.documentElement.outerHTML);
+    //fs.writeFile("./out/post.html", page);
+}
+
 function changeBackground() {
 
     body = document.getElementById("theBody");
