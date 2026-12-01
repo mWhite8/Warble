@@ -40,12 +40,12 @@
                     <li><a href="#">HOME</a></li>
                     <li><a href="#">ABOUT</a></li>
                     <li><a href="#">POSTS</a></li>
-                    <li><a href="#">ACCOUNTS</a></li>
+                    <li><a href="#">ACCOUNT</a></li>
                 </ul>
             </div>
 
             <div class="search">
-                <input class="srch" type="search" name="" placeholder="Type to text">
+                <input class="srch" type="search" name="" placeholder="search for posts">
                 <a href="#"> <button class="btn">Search</button> </a>
             </div>
 
@@ -65,15 +65,7 @@
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                 }).addTo(map);
                 map.addControl(searchConstrol);
-
-                var markerOpt = {
-                    draggable: false
-                }
-
-                function createMarkOnClick(e) {
-                    const marker = new Marker([e.latlng.lat, e.latlng.lng], markerOpt).addTo(map);
-                }
-
+/*
                 class EasyButton extends Control {
                     constructor(options) {
                         super({ position: 'topleft', ...options });
@@ -100,7 +92,15 @@
                 }
 
                 
-/*
+
+                var markerOpt = {
+                    draggable: false
+                }
+
+                function createMarkOnClick(e) {
+                    const marker = new Marker([e.latlng.lat, e.latlng.lng], markerOpt).addTo(map);
+                }
+
                 var toggle = new EasyButton({
                     states: [{
                         icon: '<i class="fa-map-marker"></i>',

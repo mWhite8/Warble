@@ -50,7 +50,7 @@
 
     ul li{
         list-style: none;
-        margin-left: 100px;
+        margin-left: 80px;
         margin-top: 27px;
         font-size: 14px;
     }
@@ -65,6 +65,48 @@
 
     ul li a:hover{
         color: #84c3f6;
+    }
+    /* search related */
+    .search{
+        width: 330px;
+        float: left;
+        margin-left: 270px;
+    }
+
+    .srch{
+        font-family: 'Times New Roman', Times, serif;
+        width: 200px;
+        height: 40px;
+        background: #b5deff;
+        border: 2px solid #9ad0fc;
+        margin-top: 13px;
+        color: #fff;
+        border-right: none;
+        font-size: 20px;
+        float: left;
+        padding: 10px;
+        border-bottom-left-radius: 5px;
+        border-top-left-radius: 5px;
+    }
+
+    .btn{
+        width: 100px;
+        height: 40px;
+        background: #9ad0fc;
+        border: 2px solid #9ad0fc;
+        margin-top: 13px;
+        color: #fff;
+        font-size: 15px;
+        border-bottom-right-radius: 5px;
+        border-top-right-radius: 5px;
+    }
+
+    .btn:focus{
+        outline: none;
+    }
+
+    .srch:focus{
+        outline: none;
     }
     /* map related */
     #map {
