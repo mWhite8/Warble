@@ -1,3 +1,1 @@
-User accounts for the Wable app ensure users can be identified across sessions and that user data and preferences persist over time. This allows Wable to personalize the experience while also enabling secure access to user-specific information.
 
-We can implement authentication using Supabase and build the sign up/login UI with HTML forms (email + password). Supabase handles secure credential storage and session management, while the app uses authorization rules so users can only access their own data.
